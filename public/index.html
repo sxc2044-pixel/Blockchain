@@ -1,18 +1,76 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>链据 · 数据合规审计</title><link rel="stylesheet" href="/style.css">
-<header><strong>◈　链据　 /　 数据合规审计</strong><span id="identity">本地以太坊网络</span></header>
-<main>
-<form id="login"><small>LEDGER　/　01</small><h1>进入存证工作台</h1><p>输入启动终端中对应角色的口令。</p>
-<input type="password" required placeholder="角色口令" id="key"><button>登录</button></form>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>链据 · 数据安全合规存证与审计</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="logo" viewBox="0 0 40 40"><path fill="#57edd1" d="M20 1 38 11 20 21 2 11Z"/><path fill="#19bbad" d="M2 15 18 24V39L2 30Z"/><path fill="#83f5df" d="M38 15 22 24V39L38 30Z"/></symbol>
+</svg>
+<section id="gate">
+ <div class="hero">
+  <div class="brand"><svg><use href="#logo"/></svg>链据</div>
+  <div class="intro"><small>ETHEREUM / LOCAL</small><h1>数据安全合规<br>存证与审计系统</h1></div>
+  <svg class="art" viewBox="0 0 640 380" aria-hidden="true">
+   <defs>
+    <pattern id="grid" width="80" height="40" patternUnits="userSpaceOnUse"><path d="M0 0 80 40 M80 0 0 40" fill="none" stroke="#60dfdc" opacity=".19"/></pattern>
+    <linearGradient id="top" x2="0.85" y2="1"><stop stop-color="#9cfff0"/><stop offset="1" stop-color="#14bfbe"/></linearGradient>
+    <linearGradient id="face"><stop stop-color="#0c716f"/><stop offset="1" stop-color="#20d3bd"/></linearGradient>
+    <g id="tile" stroke="#79f5e5" stroke-width="1.4" stroke-linejoin="round">
+     <path fill="url(#face)" d="M-120 0 0 60V91L-120 31Z"/><path fill="#0a696e" d="M120 0 0 60V91L120 31Z"/>
+     <path fill="url(#top)" d="M0 -60 120 0 0 60 -120 0Z"/>
+     <path d="M76 38 101 25" stroke-width="4" stroke-linecap="round"/>
+    </g>
+   </defs>
+   <path fill="url(#grid)" d="M0 0H640V380H0Z"/>
+   <g stroke="#50f0d9" fill="none"><path d="M0 120 160 200 80 240 240 320 560 160 640 200 M0 280 320 120 480 200 640 120 M80 40 320 160 560 40" stroke-dasharray="5 5"/>
+   <g fill="#6cf4dc"><circle cx="160" cy="200" r="5"/><circle cx="480" cy="200" r="5"/><circle cx="240" cy="320" r="5"/><circle cx="560" cy="40" r="5"/></g></g>
+   <use href="#tile" transform="translate(110 205) scale(.4)"/><use href="#tile" transform="translate(530 125) scale(.4)"/>
+   <use href="#tile" x="320" y="220"/><use href="#tile" x="320" y="163"/><use href="#tile" x="320" y="106"/>
+   <path d="m278 106 31 16 56-30" fill="none" stroke="#075b63" stroke-width="10" stroke-linejoin="round"/>
+  </svg>
+ </div>
+ <form id="login">
+  <span class="tile" data-icon="lock"></span>
+  <h2>登录工作台</h2>
+  <p>使用启动终端中对应角色的口令登录。</p>
+  <label for="key">角色口令</label>
+  <input autocomplete="off" type="password" required placeholder="请输入角色口令" id="key">
+  <button class="primary">进入工作台 <span data-icon="arrow"></span></button>
+  <div class="help"><span data-icon="shield"></span>原件在本机计算摘要，无需上传文件。</div>
+ </form>
+</section>
 <section id="desk" hidden>
-<nav><button id="list">存证台账</button><button id="trace">审计轨迹</button><button id="export">导出快照 ↓</button><button id="exit">退出</button></nav>
-<div class="line"><div><small id="network"></small><h1 id="title">存证台账</h1></div><button id="add">＋ 新建存证</button></div>
-<div id="stats"></div>
-<div class="line"><input id="search" placeholder="搜索编号、摘要或交易哈希"><select id="filter"></select><button id="refresh">刷新</button></div>
-<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
-<p id="address"></p>
-</section><p id="notice" role="status"></p>
-</main>
-<dialog><form id="edit"><div class="line"><h2 id="caption"></h2><button type="button" id="close">关闭</button></div>
-<div id="fields"></div><p role="alert" id="error"></p><button id="submit">确认提交</button></form></dialog>
-<script src="/app.js"></script></html>
+ <header><div class="wrap bar">
+  <div class="brand"><svg><use href="#logo"/></svg>链据</div>
+  <nav><button id="list"><span data-icon="book"></span>存证台账</button><button id="trace"><span data-icon="path"></span>审计轨迹</button></nav>
+  <span id="identity"></span><button id="exit"><span data-icon="exit"></span>退出</button>
+ </div></header>
+ <main class="wrap">
+  <div class="line heading">
+   <div><h1 id="title">存证台账</h1><div class="meta"><i></i>本地以太坊网络 <span id="network"></span></div></div>
+   <div class="bar"><button id="export" title="导出全部记录与事件"><span data-icon="down"></span>导出快照</button><button class="primary" id="add"><span data-icon="plus"></span>新建存证</button></div>
+  </div>
+  <div id="stats"></div>
+  <section class="panel">
+   <div class="line tools">
+    <h2 id="subtitle"></h2>
+    <div class="bar"><label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="搜索记录"></label>
+     <select id="filter" aria-label="筛选条件"></select><button id="refresh" aria-label="刷新" title="刷新链上数据"><span data-icon="refresh"></span></button>
+    </div>
+   </div>
+   <div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+   <div class="line bottom"><span id="count"></span><div class="bar"><button id="prev" aria-label="上一页">‹</button><span id="pages"></span><button id="next" aria-label="下一页">›</button></div></div>
+  </section>
+  <footer><span data-icon="box"></span>合约地址 <code id="address"></code><button id="copy" aria-label="复制合约地址" title="复制合约地址"><span data-icon="copy"></span></button></footer>
+ </main>
+</section>
+<div id="notice" role="status"></div>
+<dialog aria-labelledby="caption"><form id="edit">
+ <div class="line"><h2 id="caption"></h2><button type="button" id="close" aria-label="关闭">×</button></div>
+ <div id="fields"></div><p role="alert" id="error"></p><button class="primary" id="submit">确认提交</button>
+</form></dialog>
+<script src="/app.js"></script>
+</body></html>

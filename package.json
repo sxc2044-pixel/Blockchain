@@ -1,0 +1,26 @@
+{
+  "name": "blockchain",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "test": "node --test test.js",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sxc2044-pixel/Blockchain.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/sxc2044-pixel/Blockchain/issues"
+  },
+  "homepage": "https://github.com/sxc2044-pixel/Blockchain#readme",
+  "dependencies": {
+    "ethers": "^6.18.0",
+    "ganache": "^7.9.2",
+    "solc": "^0.8.30"
+  }
+}

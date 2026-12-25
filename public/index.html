@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>链据 · 数据合规审计</title><link rel="stylesheet" href="/style.css">
+<header><strong>◈　链据　 /　 数据合规审计</strong><span id="identity">本地以太坊网络</span></header>
+<main>
+<form id="login"><small>LEDGER　/　01</small><h1>进入存证工作台</h1><p>输入启动终端中对应角色的口令。</p>
+<input type="password" required placeholder="角色口令" id="key"><button>登录</button></form>
+<section id="desk" hidden>
+<nav><button id="list">存证台账</button><button id="trace">审计轨迹</button><button id="export">导出快照 ↓</button><button id="exit">退出</button></nav>
+<div class="line"><div><small id="network"></small><h1 id="title">存证台账</h1></div><button id="add">＋ 新建存证</button></div>
+<div id="stats"></div>
+<div class="line"><input id="search" placeholder="搜索编号、摘要或交易哈希"><select id="filter"></select><button id="refresh">刷新</button></div>
+<div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p id="address"></p>
+</section><p id="notice" role="status"></p>
+</main>
+<dialog><form id="edit"><div class="line"><h2 id="caption"></h2><button type="button" id="close">关闭</button></div>
+<div id="fields"></div><p role="alert" id="error"></p><button id="submit">确认提交</button></form></dialog>
+<script src="/app.js"></script></html>
